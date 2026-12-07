@@ -610,12 +610,265 @@ textarea {
   border-radius: 10px;
   padding: 0.5rem;
   color: var(--ink);
+  transition: border-color 0.25s ease;
+}
+
+.project-card:hover .project-preview {
+  border-color: var(--border-hover);
 }
 
 .project-preview svg {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Preview 1: SaaS Dashboard animations */
+.saas-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.saas-spark {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: drawSpark 3.8s ease-in-out infinite;
+}
+
+.saas-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: barEqualize 2.6s ease-in-out infinite;
+}
+
+.saas-bar-2 {
+  animation-delay: 0.35s;
+}
+
+.saas-bar-3 {
+  animation-delay: 0.7s;
+}
+
+.saas-bar-4 {
+  animation-delay: 1.05s;
+}
+
+.saas-nav {
+  animation: navCycle 4.2s ease-in-out infinite;
+}
+
+.saas-nav-2 {
+  animation-delay: 1.4s;
+}
+
+.saas-nav-3 {
+  animation-delay: 2.8s;
+}
+
+/* Preview 2: Marketing & Docs animations */
+.docs-line {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: lineSweep 3.8s ease-in-out infinite;
+}
+
+.docs-line-2 {
+  animation-delay: 0.22s;
+}
+
+.docs-line-3 {
+  animation-delay: 0.44s;
+}
+
+.docs-cta {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+.docs-float {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.project-card:hover .docs-float {
+  animation-duration: 2.4s;
+}
+
+/* Preview 3: API Gateway flow animations */
+.gw-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.gw-packet {
+  animation: packetSlide 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.gw-packet-2 {
+  animation-delay: 1.1s;
+}
+
+.gw-hub {
+  animation: hubGlow 2.4s ease-in-out infinite;
+}
+
+.gw-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Preview 4: Client Portal row & progress animations */
+.portal-row {
+  animation: rowScan 4.5s ease-in-out infinite;
+}
+
+.portal-row-2 {
+  animation-delay: 1.5s;
+}
+
+.portal-row-3 {
+  animation-delay: 3s;
+}
+
+.portal-progress {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: progressSlide 3.4s ease-in-out infinite;
+}
+
+.portal-progress-2 {
+  animation-delay: 0.5s;
+}
+
+.portal-progress-3 {
+  animation-delay: 1s;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+}
+
+@keyframes drawSpark {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0.35;
+  }
+  45%, 75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0.35;
+  }
+}
+
+@keyframes barEqualize {
+  0%, 100% {
+    transform: scaleY(0.75);
+  }
+  50% {
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes navCycle {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes lineSweep {
+  0%, 100% {
+    transform: scaleX(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes packetSlide {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
+
+@keyframes hubGlow {
+  0%, 100% {
+    stroke-opacity: 0.55;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes rowScan {
+  0%, 100% {
+    opacity: 0.68;
+  }
+  33% {
+    opacity: 1;
+  }
+}
+
+@keyframes progressSlide {
+  0%, 100% {
+    transform: scaleX(0.65);
+  }
+  50% {
+    transform: scaleX(1);
+  }
 }
 
 .project-meta-row {
@@ -969,5 +1222,11 @@ textarea {
   .footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview * {
+    animation: none !important;
   }
 }
