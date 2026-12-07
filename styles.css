@@ -439,18 +439,45 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.45rem;
   padding: 0.6rem 0.75rem;
   border-radius: 10px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
+  transition: border-color 0.15s ease;
 }
 
-.widget-pill span {
+.widget-pill:hover {
+  border-color: var(--border-hover);
+}
+
+.widget-pill-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.pill-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.widget-pill:hover .pill-icon {
+  color: var(--accent);
+}
+
+.widget-pill-tag {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .widget-note {
@@ -652,13 +679,45 @@ textarea {
 
 .skill-tile {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.5rem;
   padding: 1.25rem;
   align-content: start;
 }
 
 .skill-tile[hidden] {
   display: none;
+}
+
+.skill-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.skill-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-tile:hover .skill-icon-box {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tech-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
 }
 
 .skill-tile h3 {

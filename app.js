@@ -3,21 +3,21 @@
     frontend: {
       note: "Interfaces engineered for speed, accessibility, and clean component structure.",
       items: [
-        { name: "HTML", tag: "Semantic" },
-        { name: "CSS", tag: "Layout" },
-        { name: "JavaScript", tag: "ES6+" },
-        { name: "React", tag: "UI" },
-        { name: "Astro", tag: "Static" },
-        { name: "Next.js", tag: "SSR" },
+        { name: "HTML", tag: "Semantic", icon: "icon-html" },
+        { name: "CSS", tag: "Layout", icon: "icon-css" },
+        { name: "JavaScript", tag: "ES6+", icon: "icon-js" },
+        { name: "React", tag: "UI", icon: "icon-react" },
+        { name: "Astro", tag: "Static", icon: "icon-astro" },
+        { name: "Next.js", tag: "SSR", icon: "icon-nextjs" },
       ],
     },
     backend: {
       note: "Typed REST services, auth layers, and low-latency concurrent APIs.",
       items: [
-        { name: "Node.js", tag: "Runtime" },
-        { name: "Express", tag: "REST" },
-        { name: "FastAPI", tag: "Python" },
-        { name: "Go", tag: "Systems" },
+        { name: "Node.js", tag: "Runtime", icon: "icon-nodejs" },
+        { name: "Express", tag: "REST", icon: "icon-express" },
+        { name: "FastAPI", tag: "Python", icon: "icon-fastapi" },
+        { name: "Go", tag: "Systems", icon: "icon-go" },
       ],
     },
   };
@@ -146,7 +146,13 @@
     const pills = data.items
       .map(
         (item) =>
-          `<div class="widget-pill"><strong>${item.name}</strong><span>${item.tag}</span></div>`
+          `<div class="widget-pill">
+            <span class="widget-pill-name">
+              <svg class="pill-icon" aria-hidden="true"><use href="#${item.icon}"/></svg>
+              <strong>${item.name}</strong>
+            </span>
+            <span class="widget-pill-tag">${item.tag}</span>
+          </div>`
       )
       .join("");
 

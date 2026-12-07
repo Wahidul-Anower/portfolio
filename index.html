@@ -19,6 +19,56 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Inline SVG sprite for crisp, zero-request tech stack icons -->
+  <svg class="icon-sprite" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="icon-html" viewBox="0 0 24 24">
+        <path d="M4 3h16l-1.5 16.5L12 21.5l-6.5-2L4 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8.5 8h7l-.3 2.5H10l.2 2.3h4.8l-.4 3.8-2.6.8-2.6-.8-.2-1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-css" viewBox="0 0 24 24">
+        <path d="M4 3h16l-1.5 16.5L12 21.5l-6.5-2L4 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8 8h8l-.5 3.5H10m5.5 0l-.5 4.2-3 .9-3-.9-.2-1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-js" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M10.5 11v5a2 2 0 0 1-2 2 1.8 1.8 0 0 1-1.7-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M17 12.2a2 2 0 0 0-2-1.2c-1.1 0-2 .6-2 1.6 0 2.2 4 1.2 4 3.5 0 1.1-.9 1.9-2.2 1.9a2.4 2.4 0 0 1-2.2-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-react" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="icon-astro" viewBox="0 0 24 24">
+        <path d="M8.5 16L11.2 4.5a1 1 0 0 1 1.6 0L15.5 16c-1.4-.9-2.4-1.2-3.5-1.2s-2.1.3-3.5 1.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M9.5 18.2c.8 1.4 1.8 2.1 2.5 2.3.7-.2 1.7-.9 2.5-2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-nextjs" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M9 16V8l8 10.5M15 8v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-nodejs" viewBox="0 0 24 24">
+        <path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M9 14.5V9.5l6 5V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-express" viewBox="0 0 24 24">
+        <path d="M3.5 12h6.5c0-2.2-1.4-3.6-3.2-3.6-2 0-3.3 1.5-3.3 3.6 0 2.2 1.4 3.6 3.5 3.6 1.2 0 2.2-.5 2.8-1.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 8.8l6 6.8M19 8.8l-6 6.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-fastapi" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M13 6.5L8.5 13H12l-1 4.5L15.5 11H12l1-4.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-go" viewBox="0 0 24 24">
+        <path d="M11 9.5a3.5 3.5 0 1 0-3.5 6 3.4 3.4 0 0 0 3.5-2.5H8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="17" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M2.5 9.5h2M1.5 12.5h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Floating Modern Header -->
@@ -307,7 +357,7 @@
           <span class="mono-meta accent-text">TECH STACK</span>
           <h2 class="section-title">Tools &amp; Technologies</h2>
           <p class="section-sub">
-            Filter or click any skill to see how I use it in production.
+            Filter by frontend or backend to explore my core stack.
           </p>
         </div>
 
@@ -320,61 +370,111 @@
 
       <div class="skills-grid" id="skills-grid">
         <div class="bento-card skill-tile spotlight" data-group="frontend">
-          <span class="mono-meta">CORE WEB</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-html"/></svg>
+            </span>
+            <span class="mono-meta">CORE WEB</span>
+          </div>
           <h3>HTML</h3>
           <p>Semantic document structure, accessibility landmarks, and clean SEO-ready markup.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="frontend">
-          <span class="mono-meta">CORE WEB</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-css"/></svg>
+            </span>
+            <span class="mono-meta">CORE WEB</span>
+          </div>
           <h3>CSS</h3>
           <p>Modern Grid &amp; Flexbox architecture, custom properties, and responsive UI polish.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="frontend">
-          <span class="mono-meta">CORE WEB</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-js"/></svg>
+            </span>
+            <span class="mono-meta">CORE WEB</span>
+          </div>
           <h3>JavaScript (JS)</h3>
           <p>ES6+ browser logic, clean DOM updates, fetch workflows, and zero-bloat scripting.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="frontend">
-          <span class="mono-meta">FRAMEWORK</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-react"/></svg>
+            </span>
+            <span class="mono-meta">FRAMEWORK</span>
+          </div>
           <h3>React</h3>
           <p>Modular component systems, custom hooks, and state-driven interactive web apps.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="frontend">
-          <span class="mono-meta">FRAMEWORK</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-astro"/></svg>
+            </span>
+            <span class="mono-meta">FRAMEWORK</span>
+          </div>
           <h3>Astro</h3>
           <p>Ultra-fast content websites with islands architecture and minimal client JavaScript.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="frontend">
-          <span class="mono-meta">FRAMEWORK</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-nextjs"/></svg>
+            </span>
+            <span class="mono-meta">FRAMEWORK</span>
+          </div>
           <h3>Next.js</h3>
           <p>Production React apps with SSR, static rendering, routing, and API endpoints.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="backend">
-          <span class="mono-meta">RUNTIME</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-nodejs"/></svg>
+            </span>
+            <span class="mono-meta">RUNTIME</span>
+          </div>
           <h3>Node.js</h3>
           <p>Event-driven backend services, CLI utilities, and full-stack JS workflows.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="backend">
-          <span class="mono-meta">BACKEND API</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-express"/></svg>
+            </span>
+            <span class="mono-meta">BACKEND API</span>
+          </div>
           <h3>Express</h3>
           <p>Clean REST APIs, middleware routing, validation, and authentication layers.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="backend">
-          <span class="mono-meta">PYTHON API</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-fastapi"/></svg>
+            </span>
+            <span class="mono-meta">PYTHON API</span>
+          </div>
           <h3>FastAPI</h3>
           <p>High-performance async Python APIs with automatic OpenAPI docs and strict types.</p>
         </div>
 
         <div class="bento-card skill-tile spotlight" data-group="backend">
-          <span class="mono-meta">SYSTEMS / API</span>
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-go"/></svg>
+            </span>
+            <span class="mono-meta">SYSTEMS / API</span>
+          </div>
           <h3>Go</h3>
           <p>Fast compiled HTTP servers, concurrent workers, and low-latency backend tooling.</p>
         </div>
