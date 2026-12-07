@@ -1,221 +1,336 @@
 (() => {
-  const SKILLS = {
-    HTML: {
-      group: "Core Web",
-      title: "HTML",
-      body: "Clean, semantic markup with proper document landmarks, accessible forms, and SEO-friendly structure as the base layer of every site.",
+  const STACK_TABS = {
+    frontend: {
+      note: "Interfaces engineered for speed, accessibility, and clean component structure.",
+      items: [
+        { name: "HTML", tag: "Semantic" },
+        { name: "CSS", tag: "Layout" },
+        { name: "JavaScript", tag: "ES6+" },
+        { name: "React", tag: "UI" },
+        { name: "Astro", tag: "Static" },
+        { name: "Next.js", tag: "SSR" },
+      ],
     },
-    CSS: {
-      group: "Core Web",
-      title: "CSS",
-      body: "Responsive layouts with Grid and Flexbox, custom properties for theming, fluid typography, and maintainable stylesheets without heavy framework overhead.",
-    },
-    JS: {
-      group: "Core Web",
-      title: "JavaScript (JS)",
-      body: "Modern ES6+ DOM manipulation, asynchronous APIs, client-side validation, and clean browser interactions written without unnecessary dependencies.",
-    },
-    React: {
-      group: "Frontend Frameworks",
-      title: "React",
-      body: "Component-driven interfaces, predictable state management, custom hooks, and responsive dashboards built for real-world user workflows.",
-    },
-    Astro: {
-      group: "Frontend Frameworks",
-      title: "Astro",
-      body: "Content-focused static and hybrid sites that ship minimal JavaScript by default while allowing interactive islands where needed.",
-    },
-    "Next.js": {
-      group: "Frontend Frameworks",
-      title: "Next.js",
-      body: "Full-stack React applications using server rendering, static generation, file-based routing, and API routes for production web apps.",
-    },
-    "Node.js": {
-      group: "Backend & APIs",
-      title: "Node.js",
-      body: "Server-side JavaScript runtimes, tooling, background scripts, and scalable I/O services sharing conventions with the frontend.",
-    },
-    Express: {
-      group: "Backend & APIs",
-      title: "Express",
-      body: "Structured REST APIs, middleware pipelines, request validation, authentication flows, and clean error handling.",
-    },
-    FastAPI: {
-      group: "Backend & APIs",
-      title: "FastAPI",
-      body: "High-speed Python APIs with strict Pydantic request/response schemas, async route handlers, and automatic OpenAPI documentation.",
-    },
-    Go: {
-      group: "Backend & APIs",
-      title: "Go",
-      body: "Fast, statically compiled backend services, concurrent workers, and low-footprint HTTP APIs designed for reliability.",
+    backend: {
+      note: "Typed REST services, auth layers, and low-latency concurrent APIs.",
+      items: [
+        { name: "Node.js", tag: "Runtime" },
+        { name: "Express", tag: "REST" },
+        { name: "FastAPI", tag: "Python" },
+        { name: "Go", tag: "Systems" },
+      ],
     },
   };
 
+  const PROJECTS = {
+    saas: {
+      type: "Full-Stack",
+      title: "SaaS Operations Dashboard",
+      summary:
+        "Server-rendered Next.js & React web application backed by a concurrent Go REST service.",
+      points: [
+        "Next.js app router with responsive CSS layout and crisp dark/light theming.",
+        "Concurrent Go HTTP handlers with structured JSON responses and health polling.",
+        "Clear separation between frontend UI state and backend API contracts.",
+      ],
+      tags: ["Next.js", "React", "Go", "CSS"],
+    },
+    docs: {
+      type: "Frontend",
+      title: "Fast Marketing & Docs Site",
+      summary:
+        "Content-first architecture built with Astro, semantic HTML, modern CSS, and progressive JS.",
+      points: [
+        "Ships near-zero client JavaScript by default via Astro islands.",
+        "Accessible landmark hierarchy, keyboard navigation, and responsive typography.",
+        "Vanilla JS enhancements for search/filtering without framework overhead.",
+      ],
+      tags: ["Astro", "HTML", "CSS", "JavaScript"],
+    },
+    gateway: {
+      type: "Backend",
+      title: "Typed API & Auth Gateway",
+      summary:
+        "Schema-validated FastAPI endpoints paired with Go background services for predictable throughput.",
+      points: [
+        "Strict request/response validation and OpenAPI documentation via FastAPI.",
+        "Go worker pipeline for rate limiting and lightweight webhook dispatching.",
+        "Clean token verification and error formatting across services.",
+      ],
+      tags: ["FastAPI", "Go"],
+    },
+    portal: {
+      type: "Full-Stack",
+      title: "Client Portal & Order API",
+      summary:
+        "Interactive React client dashboard connected to a Node.js and Express REST backend.",
+      points: [
+        "Reusable React views for managing client orders, status updates, and forms.",
+        "Express middleware pipeline for validation, auth, and clean error boundaries.",
+        "Built from foundational HTML, CSS, and JavaScript standards.",
+      ],
+      tags: ["React", "Node.js", "Express", "HTML", "CSS"],
+    },
+  };
+
+  // 1. Theme toggle (dark default)
   const root = document.documentElement;
-  const themeToggle = document.getElementById("theme-toggle");
-  const menuToggle = document.getElementById("menu-toggle");
-  const mobileMenu = document.getElementById("mobile-menu");
+  const themeBtn = document.getElementById("theme-toggle");
+  const themeLabel = document.getElementById("theme-label");
 
-  // 1. Theme persistence
-  const savedTheme = localStorage.getItem("portfolio-theme");
-  const prefersDark =
-    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
-
-  function applyTheme(theme) {
+  function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeToggle) {
-      const isDark = theme === "dark";
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.textContent = isDark ? "Light" : "Dark";
-    }
+    const isDark = theme === "dark";
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(isDark));
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
   }
 
-  applyTheme(initialTheme);
+  const storedTheme = localStorage.getItem("wahidul-theme");
+  setTheme(storedTheme === "light" ? "light" : "dark");
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      localStorage.setItem("portfolio-theme", next);
+      setTheme(next);
+      localStorage.setItem("wahidul-theme", next);
     });
   }
 
   // 2. Mobile menu
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", () => {
-      const open = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!open));
-      mobileMenu.hidden = open;
+  const menuBtn = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", () => {
+      const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!expanded));
+      mobileNav.hidden = expanded;
     });
 
-    mobileMenu.querySelectorAll("a").forEach((link) => {
+    mobileNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
-        menuToggle.setAttribute("aria-expanded", "false");
-        mobileMenu.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+        mobileNav.hidden = true;
       });
     });
   }
 
-  // 3. Work accordion rows
-  document.querySelectorAll(".work-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const detailId = trigger.getAttribute("aria-controls");
-      const detail = detailId ? document.getElementById(detailId) : null;
-      const symbol = trigger.querySelector(".work-toggle");
-      if (!detail) return;
+  // 3. Live Bangladesh time (Asia/Dhaka)
+  const bdTimeEl = document.getElementById("bd-time");
+  function updateDhakaTime() {
+    if (!bdTimeEl) return;
+    try {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dhaka",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      }).format(new Date());
+      bdTimeEl.textContent = formatted;
+    } catch {
+      bdTimeEl.textContent = "UTC+6";
+    }
+  }
+  updateDhakaTime();
+  setInterval(updateDhakaTime, 60000);
 
-      const isExpanded = trigger.getAttribute("aria-expanded") === "true";
-      trigger.setAttribute("aria-expanded", String(!isExpanded));
-      detail.hidden = isExpanded;
-      if (symbol) symbol.textContent = isExpanded ? "+" : "-";
+  // 4. Hero Stack Segmented Switcher
+  const stackPanel = document.getElementById("stack-tab-panel");
+  const segButtons = document.querySelectorAll(".seg-btn");
+
+  function renderStackTab(key) {
+    if (!stackPanel) return;
+    const data = STACK_TABS[key];
+    if (!data) return;
+
+    const pills = data.items
+      .map(
+        (item) =>
+          `<div class="widget-pill"><strong>${item.name}</strong><span>${item.tag}</span></div>`
+      )
+      .join("");
+
+    stackPanel.innerHTML = `
+      <div class="widget-list">${pills}</div>
+      <p class="widget-note">${data.note}</p>
+    `;
+  }
+
+  renderStackTab("frontend");
+
+  segButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      if (!tab) return;
+
+      segButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderStackTab(tab);
     });
   });
 
-  // 4. Work category filtering
-  const filterButtons = document.querySelectorAll(".filter-chip");
-  const workItems = document.querySelectorAll(".work-item");
+  // 5. Cursor spotlight tracking on Bento cards
+  document.querySelectorAll(".spotlight").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // 6. Project category filter
+  const filterButtons = document.querySelectorAll(".filter-pill");
+  const projectCards = document.querySelectorAll(".project-card");
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter || "all";
+      filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
 
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      workItems.forEach((item) => {
-        const category = item.dataset.category;
-        const visible = filter === "all" || category === filter;
-        item.hidden = !visible;
+      projectCards.forEach((card) => {
+        const show = filter === "all" || card.dataset.category === filter;
+        card.hidden = !show;
       });
     });
   });
 
-  // 5. Interactive skills inspector
-  const skillButtons = document.querySelectorAll(".skill-btn");
-  const readoutTag = document.getElementById("readout-tag");
-  const readoutTitle = document.getElementById("readout-title");
-  const readoutBody = document.getElementById("readout-body");
+  // 7. Skill group filter
+  const skillButtons = document.querySelectorAll(".skill-filter");
+  const skillTiles = document.querySelectorAll(".skill-tile");
 
   skillButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const key = btn.dataset.skill;
-      const info = key ? SKILLS[key] : null;
-      if (!info) return;
+      const group = btn.dataset.skillGroup || "all";
+      skillButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
 
-      skillButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      if (readoutTag) readoutTag.textContent = info.group;
-      if (readoutTitle) readoutTitle.textContent = info.title;
-      if (readoutBody) readoutBody.textContent = info.body;
+      skillTiles.forEach((tile) => {
+        const show = group === "all" || tile.dataset.group === group;
+        tile.hidden = !show;
+      });
     });
   });
 
-  // 6. Contact form (client-side validation + draft / copy helper)
-  const contactForm = document.getElementById("contact-form");
-  const copyDraftBtn = document.getElementById("copy-draft-btn");
-  const formStatus = document.getElementById("form-status");
+  // 8. Project details modal
+  const modalBackdrop = document.getElementById("project-modal");
+  const modalBox = modalBackdrop ? modalBackdrop.querySelector(".modal-box") : null;
+  const modalType = document.getElementById("modal-type");
+  const modalTitle = document.getElementById("modal-title");
+  const modalSummary = document.getElementById("modal-summary");
+  const modalPoints = document.getElementById("modal-points");
+  const modalTags = document.getElementById("modal-tags");
+  const modalClose = document.getElementById("modal-close");
+  const modalOk = document.getElementById("modal-ok");
+  let lastTrigger = null;
 
-  function setStatus(message) {
-    if (!formStatus) return;
-    formStatus.textContent = message;
-    formStatus.hidden = false;
+  function openModal(key, trigger) {
+    const project = PROJECTS[key];
+    if (!project || !modalBackdrop) return;
+    lastTrigger = trigger || null;
+
+    if (modalType) modalType.textContent = project.type;
+    if (modalTitle) modalTitle.textContent = project.title;
+    if (modalSummary) modalSummary.textContent = project.summary;
+    if (modalPoints) {
+      modalPoints.innerHTML = project.points.map((p) => `<li>${p}</li>`).join("");
+    }
+    if (modalTags) {
+      modalTags.innerHTML = project.tags.map((t) => `<span>${t}</span>`).join("");
+    }
+
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (modalBox) modalBox.focus();
   }
 
-  function validateForm() {
-    const name = document.getElementById("sender-name")?.value.trim() || "";
-    const email = document.getElementById("sender-email")?.value.trim() || "";
-    const message = document.getElementById("sender-message")?.value.trim() || "";
+  function closeModal() {
+    if (!modalBackdrop) return;
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = "";
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  document.querySelectorAll(".card-action").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openModal(btn.dataset.project, btn);
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener("click", closeModal);
+  if (modalOk) modalOk.addEventListener("click", closeModal);
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalBackdrop && !modalBackdrop.hidden) {
+      closeModal();
+    }
+  });
+
+  // 9. Contact form
+  const form = document.getElementById("contact-form");
+  const copyBtn = document.getElementById("copy-msg-btn");
+  const statusEl = document.getElementById("form-status");
+
+  function showStatus(text) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.hidden = false;
+  }
+
+  function readInputs() {
+    const name = document.getElementById("name")?.value.trim() || "";
+    const email = document.getElementById("email")?.value.trim() || "";
+    const message = document.getElementById("message")?.value.trim() || "";
 
     if (!name || !email || !message) {
-      setStatus("Please fill out your name, email, and project details.");
+      showStatus("Please fill out your name, email, and project details.");
       return null;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setStatus("Please enter a valid email address.");
+      showStatus("Please enter a valid email address.");
       return null;
     }
 
     return { name, email, message };
   }
 
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = validateForm();
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = readInputs();
       if (!data) return;
 
-      const subject = encodeURIComponent(`Project Inquiry from ${data.name}`);
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
       const body = encodeURIComponent(
         `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
       );
-      // Replace recipient email below once you add your preferred public address
       window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
-      setStatus("Opening your email client with the prepared draft.");
+      showStatus("Opening your email client with the prepared message.");
     });
   }
 
-  if (copyDraftBtn) {
-    copyDraftBtn.addEventListener("click", async () => {
-      const data = validateForm();
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const data = readInputs();
       if (!data) return;
 
-      const formatted = `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`;
+      const text = `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`;
       try {
-        await navigator.clipboard.writeText(formatted);
-        setStatus("Message copied to clipboard.");
+        await navigator.clipboard.writeText(text);
+        showStatus("Message copied to clipboard.");
       } catch {
-        setStatus("Clipboard access unavailable — please copy your text manually.");
+        showStatus("Clipboard unavailable — please copy your text manually.");
       }
     });
   }
 
-  // 7. Footer year
+  // 10. Footer year
   const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
