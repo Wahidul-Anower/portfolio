@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Wahidul Anower Fardin — Full-Stack Web Developer from Bangladesh building web applications with HTML, CSS, JavaScript, React, Astro, Next.js, Node.js, Express, FastAPI, and Go."
+  />
+  <title>Wahidul Anower Fardin — Full-Stack Web Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="masthead-left">
+        <a href="#top" class="wordmark">Wahidul Anower Fardin</a>
+        <span class="location-tag">Bangladesh</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#stack">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button
+          type="button"
+          class="theme-btn"
+          id="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch color theme"
+        >
+          Dark
+        </button>
+        <button
+          type="button"
+          class="menu-btn"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="#work">Work</a>
+      <a href="#stack">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Intro / Masthead Hero (Typography & Ledger only — no image or avatar placeholder) -->
+    <section class="intro wrap" id="top">
+      <div class="intro-main">
+        <p class="eyebrow">Full-Stack Web Developer &mdash; Bangladesh</p>
+        <h1>
+          I build web applications from
+          <em>semantic markup</em>
+          to backend APIs.
+        </h1>
+        <p class="intro-copy">
+          I&rsquo;m <strong>Wahidul Anower Fardin</strong>, a full-stack web developer based in Bangladesh.
+          I work across the browser and server &mdash; writing clean HTML, CSS, and JavaScript,
+          shipping interfaces with React, Astro, and Next.js, and building backend services with
+          Node.js, Express, FastAPI, and Go.
+        </p>
+
+        <div class="intro-links" aria-label="Hire and social profiles">
+          <!-- TODO: Replace placeholder href values with your real profile URLs -->
+          <a href="https://www.fiverr.com/your-username" target="_blank" rel="noopener noreferrer" data-placeholder="true">Fiverr</a>
+          <a href="https://www.upwork.com/freelancers/your-profile" target="_blank" rel="noopener noreferrer" data-placeholder="true">Upwork</a>
+          <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer" data-placeholder="true">LinkedIn</a>
+          <a href="https://www.facebook.com/your-username" target="_blank" rel="noopener noreferrer" data-placeholder="true">Facebook</a>
+          <a href="https://x.com/your-username" target="_blank" rel="noopener noreferrer" data-placeholder="true">X</a>
+        </div>
+      </div>
+
+      <aside class="ledger" aria-label="Developer summary">
+        <dl class="ledger-list">
+          <div class="ledger-row">
+            <dt>Name</dt>
+            <dd>Wahidul Anower Fardin</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Based in</dt>
+            <dd>Bangladesh (UTC+6)</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Role</dt>
+            <dd>Full-Stack Web Developer</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Frontend</dt>
+            <dd>HTML, CSS, JS, React, Astro, Next.js</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Backend</dt>
+            <dd>Node.js, Express, FastAPI, Go</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Freelance</dt>
+            <dd>Fiverr &middot; Upwork &middot; Direct</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Selected Work (Expandable editorial index — easy to swap with real client links) -->
+    <section class="section wrap" id="work">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Selected Work</p>
+          <h2>Projects &amp; Builds</h2>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects by stack">
+          <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="frontend">Frontend</button>
+          <button type="button" class="filter-chip" data-filter="backend">Backend</button>
+          <button type="button" class="filter-chip" data-filter="fullstack">Full-Stack</button>
+        </div>
+      </div>
+
+      <p class="section-note">
+        Template project slots below showcase the stack &mdash; replace titles, summaries, and links in
+        <code>index.html</code> as you add live repositories and client work.
+      </p>
+
+      <div class="work-table" id="work-list">
+        <!-- Item 1 -->
+        <article class="work-item" data-category="fullstack" data-tech="Next.js,React,Go,CSS">
+          <button
+            type="button"
+            class="work-trigger"
+            aria-expanded="false"
+            aria-controls="work-detail-1"
+          >
+            <span class="work-index">01</span>
+            <span class="work-title">Full-Stack SaaS / Dashboard Architecture</span>
+            <span class="work-stack">Next.js &middot; React &middot; Go</span>
+            <span class="work-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="work-detail-1" hidden>
+            <p>
+              Server-rendered React application with Next.js consuming a concurrent Go HTTP API.
+              Designed for clean data fetching, low-latency endpoints, and responsive CSS grid layouts.
+            </p>
+            <div class="work-meta">
+              <span><strong>Stack:</strong> Next.js, React, Go, CSS</span>
+              <!-- TODO: Replace with your live repo / demo links -->
+              <a href="#contact" class="inline-link">Replace with Repo / Live Link</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="work-item" data-category="frontend" data-tech="Astro,HTML,CSS,JS">
+          <button
+            type="button"
+            class="work-trigger"
+            aria-expanded="false"
+            aria-controls="work-detail-2"
+          >
+            <span class="work-index">02</span>
+            <span class="work-title">Fast Content &amp; Business Website</span>
+            <span class="work-stack">Astro &middot; HTML &middot; CSS &middot; JS</span>
+            <span class="work-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="work-detail-2" hidden>
+            <p>
+              Static-first marketing and documentation site built in Astro with semantic HTML,
+              custom CSS typography, and lightweight vanilla JavaScript interactions for high Lighthouse scores.
+            </p>
+            <div class="work-meta">
+              <span><strong>Stack:</strong> Astro, HTML, CSS, JavaScript</span>
+              <a href="#contact" class="inline-link">Replace with Repo / Live Link</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="work-item" data-category="backend" data-tech="FastAPI,Go">
+          <button
+            type="button"
+            class="work-trigger"
+            aria-expanded="false"
+            aria-controls="work-detail-3"
+          >
+            <span class="work-index">03</span>
+            <span class="work-title">Typed REST API &amp; Auth Backend</span>
+            <span class="work-stack">FastAPI &middot; Go</span>
+            <span class="work-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="work-detail-3" hidden>
+            <p>
+              Backend service architecture using FastAPI for rapid schema-validated endpoints and Go
+              for background workers, request routing, and predictable API contracts.
+            </p>
+            <div class="work-meta">
+              <span><strong>Stack:</strong> FastAPI, Go</span>
+              <a href="#contact" class="inline-link">Replace with Repo / Live Link</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="work-item" data-category="fullstack" data-tech="React,Node.js,Express,HTML,CSS,JS">
+          <button
+            type="button"
+            class="work-trigger"
+            aria-expanded="false"
+            aria-controls="work-detail-4"
+          >
+            <span class="work-index">04</span>
+            <span class="work-title">Client Portal &amp; REST Service</span>
+            <span class="work-stack">React &middot; Node.js &middot; Express</span>
+            <span class="work-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="work-detail" id="work-detail-4" hidden>
+            <p>
+              End-to-end web portal pairing a structured React client interface with a Node.js and Express
+              API layer handling authentication, validation, and resource management.
+            </p>
+            <div class="work-meta">
+              <span><strong>Stack:</strong> React, Node.js, Express, HTML, CSS, JS</span>
+              <a href="#contact" class="inline-link">Replace with Repo / Live Link</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section class="section wrap" id="stack">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Capabilities</p>
+          <h2>Skills &amp; Stack</h2>
+        </div>
+        <p class="stack-hint">Click any skill to inspect how I apply it.</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skills-columns">
+          <div class="skill-col">
+            <h3>Core Web</h3>
+            <ul class="skill-list">
+              <li><button type="button" class="skill-btn is-active" data-skill="HTML">HTML</button></li>
+              <li><button type="button" class="skill-btn" data-skill="CSS">CSS</button></li>
+              <li><button type="button" class="skill-btn" data-skill="JS">JavaScript (JS)</button></li>
+            </ul>
+          </div>
+
+          <div class="skill-col">
+            <h3>Frontend Frameworks</h3>
+            <ul class="skill-list">
+              <li><button type="button" class="skill-btn" data-skill="React">React</button></li>
+              <li><button type="button" class="skill-btn" data-skill="Astro">Astro</button></li>
+              <li><button type="button" class="skill-btn" data-skill="Next.js">Next.js</button></li>
+            </ul>
+          </div>
+
+          <div class="skill-col">
+            <h3>Backend &amp; APIs</h3>
+            <ul class="skill-list">
+              <li><button type="button" class="skill-btn" data-skill="Node.js">Node.js</button></li>
+              <li><button type="button" class="skill-btn" data-skill="Express">Express</button></li>
+              <li><button type="button" class="skill-btn" data-skill="FastAPI">FastAPI</button></li>
+              <li><button type="button" class="skill-btn" data-skill="Go">Go</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="skill-readout" id="skill-readout" aria-live="polite">
+          <span class="readout-tag" id="readout-tag">Core Web</span>
+          <h3 id="readout-title">HTML</h3>
+          <p id="readout-body">
+            Clean, semantic markup with proper document landmarks, accessible forms, and SEO-friendly structure as the base layer of every site.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Placeholder Socials -->
+    <section class="section wrap" id="contact">
+      <div class="contact-layout">
+        <div class="contact-left">
+          <p class="eyebrow">Contact</p>
+          <h2>Get in Touch</h2>
+          <p class="contact-copy">
+            Available for freelance projects, contract work, and full-stack web development roles.
+            Reach out on any of the platforms below or compose a message directly.
+          </p>
+
+          <!-- TODO: Update all placeholder URLs below with your actual profile links -->
+          <ul class="social-table" aria-label="External profiles">
+            <li>
+              <span class="social-name">Fiverr</span>
+              <a href="https://www.fiverr.com/your-username" target="_blank" rel="noopener noreferrer">
+                fiverr.com/your-username (placeholder) &nearr;
+              </a>
+            </li>
+            <li>
+              <span class="social-name">Upwork</span>
+              <a href="https://www.upwork.com/freelancers/your-profile" target="_blank" rel="noopener noreferrer">
+                upwork.com/freelancers/your-profile (placeholder) &nearr;
+              </a>
+            </li>
+            <li>
+              <span class="social-name">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/your-username (placeholder) &nearr;
+              </a>
+            </li>
+            <li>
+              <span class="social-name">Facebook</span>
+              <a href="https://www.facebook.com/your-username" target="_blank" rel="noopener noreferrer">
+                facebook.com/your-username (placeholder) &nearr;
+              </a>
+            </li>
+            <li>
+              <span class="social-name">X</span>
+              <a href="https://x.com/your-username" target="_blank" rel="noopener noreferrer">
+                x.com/your-username (placeholder) &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="sender-name">Your Name</label>
+            <input type="text" id="sender-name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="field">
+            <label for="sender-email">Email Address</label>
+            <input type="email" id="sender-email" name="email" placeholder="you@domain.com" required />
+          </div>
+
+          <div class="field">
+            <label for="sender-message">Project Details</label>
+            <textarea
+              id="sender-message"
+              name="message"
+              rows="4"
+              placeholder="What are you building, and what stack or timeline do you have in mind?"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="submit-btn">Open Email Draft</button>
+            <button type="button" class="copy-btn" id="copy-draft-btn">Copy Message</button>
+          </div>
+
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>&copy; <span id="year">2026</span> Wahidul Anower Fardin &middot; Bangladesh</p>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
