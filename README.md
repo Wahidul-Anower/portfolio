@@ -13,5 +13,4 @@ python3 -m http.server 8000
 ## Before Pushing to GitHub
 
 1. Replace the placeholder URLs for **Fiverr**, **Upwork**, **LinkedIn**, **Facebook**, and **X** in `index.html`.
-2. Replace `your-email@example.com` in `app.js` with your real email address.
-3. Update the project entries in `#work` (`index.html`) with your live repositories and project descriptions.
+2. Update the project entries in `#work` (`index.html`) and `PROJECTS` (`app.js`) with your live repositories and project descriptions.

@@ -316,8 +316,25 @@
       const body = encodeURIComponent(
         `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`
       );
-      window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:wahidulanower26@gmail.com?subject=${subject}&body=${body}`;
       showStatus("Opening your email client with the prepared message.");
+    });
+  }
+
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.dataset.email || "wahidulanower26@gmail.com";
+      const original = copyEmailBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyEmailBtn.textContent = original;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
     });
   }
 
