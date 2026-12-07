@@ -923,18 +923,23 @@ textarea {
   text-underline-offset: 4px;
 }
 
-/* Skills Grid */
+/* Skills Grid (12-column Bento: 3+3 Frontend, 4 Backend, 3 Databases = zero orphan gaps) */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
 .skill-tile {
+  grid-column: span 4;
   display: grid;
   gap: 0.5rem;
   padding: 1.25rem;
   align-content: start;
+}
+
+.skill-tile[data-group="backend"] {
+  grid-column: span 3;
 }
 
 .skill-tile[hidden] {
@@ -1193,6 +1198,11 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .skill-tile,
+  .skill-tile[data-group="backend"] {
+    grid-column: span 1;
+  }
+
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -1211,6 +1221,11 @@ textarea {
   .projects-grid,
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-tile,
+  .skill-tile[data-group="backend"] {
+    grid-column: span 1;
   }
 
   .platform-row {

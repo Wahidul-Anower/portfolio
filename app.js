@@ -20,6 +20,14 @@
         { name: "Go", tag: "Systems", icon: "icon-go" },
       ],
     },
+    data: {
+      note: "Relational SQL integrity, flexible document stores, and fast in-memory caching.",
+      items: [
+        { name: "PostgreSQL", tag: "SQL", icon: "icon-postgresql" },
+        { name: "MongoDB", tag: "NoSQL", icon: "icon-mongodb" },
+        { name: "Redis", tag: "Cache", icon: "icon-redis" },
+      ],
+    },
   };
 
   const PROJECTS = {
@@ -27,13 +35,13 @@
       type: "Full-Stack",
       title: "SaaS Operations Dashboard",
       summary:
-        "Server-rendered Next.js & React web application backed by a concurrent Go REST service.",
+        "Server-rendered Next.js & React web application backed by a concurrent Go REST service and PostgreSQL.",
       points: [
         "Next.js app router with responsive CSS layout and crisp dark/light theming.",
-        "Concurrent Go HTTP handlers with structured JSON responses and health polling.",
+        "Concurrent Go HTTP handlers backed by indexed PostgreSQL SQL queries.",
         "Clear separation between frontend UI state and backend API contracts.",
       ],
-      tags: ["Next.js", "React", "Go", "CSS"],
+      tags: ["Next.js", "React", "Go", "PostgreSQL"],
     },
     docs: {
       type: "Frontend",
@@ -51,25 +59,25 @@
       type: "Backend",
       title: "Typed API & Auth Gateway",
       summary:
-        "Schema-validated FastAPI endpoints paired with Go background services for predictable throughput.",
+        "Schema-validated FastAPI endpoints paired with Go background services and Redis rate limiting.",
       points: [
         "Strict request/response validation and OpenAPI documentation via FastAPI.",
-        "Go worker pipeline for rate limiting and lightweight webhook dispatching.",
-        "Clean token verification and error formatting across services.",
+        "Redis-backed token bucket rate limiting and fast session/token caching.",
+        "Go worker pipeline for lightweight webhook dispatching across services.",
       ],
-      tags: ["FastAPI", "Go"],
+      tags: ["FastAPI", "Go", "Redis"],
     },
     portal: {
       type: "Full-Stack",
       title: "Client Portal & Order API",
       summary:
-        "Interactive React client dashboard connected to a Node.js and Express REST backend.",
+        "Interactive React client dashboard connected to a Node.js, Express, and MongoDB backend.",
       points: [
         "Reusable React views for managing client orders, status updates, and forms.",
         "Express middleware pipeline for validation, auth, and clean error boundaries.",
-        "Built from foundational HTML, CSS, and JavaScript standards.",
+        "MongoDB document schemas for flexible order histories and client records.",
       ],
-      tags: ["React", "Node.js", "Express", "HTML", "CSS"],
+      tags: ["React", "Node.js", "Express", "MongoDB"],
     },
   };
 

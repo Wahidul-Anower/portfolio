@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Wahidul Anower Fardin — Full-Stack Web Developer from Bangladesh. Building modern web applications with HTML, CSS, JavaScript, React, Astro, Next.js, Node.js, Express, FastAPI, and Go."
+    content="Wahidul Anower Fardin — Full-Stack Web Developer from Bangladesh. Building modern web applications with HTML, CSS, JavaScript, React, Astro, Next.js, Node.js, Express, FastAPI, Go, PostgreSQL, MongoDB, and Redis."
   />
   <title>Wahidul Anower Fardin — Full-Stack Web Developer</title>
 
@@ -65,6 +65,19 @@
         <path d="M11 9.5a3.5 3.5 0 1 0-3.5 6 3.4 3.4 0 0 0 3.5-2.5H8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="17" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
         <path d="M2.5 9.5h2M1.5 12.5h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-postgresql" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="6.2" rx="7" ry="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M5 6.2v11.6c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M5 10.1c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7M5 14c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="icon-mongodb" viewBox="0 0 24 24">
+        <path d="M12 3.2c3.5 3.2 5.2 6.8 5.2 10.2 0 3.1-1.9 5.5-5.2 6.8-3.3-1.3-5.2-3.7-5.2-6.8 0-3.4 1.7-7 5.2-10.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M12 7.5v13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-redis" viewBox="0 0 24 24">
+        <path d="M12 4.5l8 3.6-8 3.6-8-3.6 8-3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M4 12l8 3.6 8-3.6M4 15.8l8 3.6 8-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
     </defs>
   </svg>
@@ -137,8 +150,9 @@
         <p class="hero-desc">
           I build fast, clean web products end to end &mdash; from semantic HTML, CSS, and
           JavaScript interfaces in <strong>React</strong>, <strong>Astro</strong>, and
-          <strong>Next.js</strong> to reliable APIs in <strong>Node.js</strong>,
-          <strong>Express</strong>, <strong>FastAPI</strong>, and <strong>Go</strong>.
+          <strong>Next.js</strong> to APIs in <strong>Node.js</strong>,
+          <strong>Express</strong>, <strong>FastAPI</strong>, and <strong>Go</strong> backed by
+          <strong>PostgreSQL</strong>, <strong>MongoDB</strong>, and <strong>Redis</strong>.
         </p>
 
         <div class="hero-actions">
@@ -161,6 +175,9 @@
             <button type="button" role="tab" class="seg-btn" aria-selected="false" data-tab="backend">
               Backend
             </button>
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-tab="data">
+              Data
+            </button>
           </div>
         </div>
 
@@ -169,7 +186,7 @@
         </div>
 
         <div class="widget-foot">
-          <span class="mono-meta">10 technologies</span>
+          <span class="mono-meta">13 technologies</span>
           <a href="#skills" class="text-link">Explore all &rarr;</a>
         </div>
       </aside>
@@ -209,10 +226,10 @@
       </div>
 
       <div class="bento-card focus-card spotlight">
-        <span class="mono-meta">02 / SERVER &amp; APIS</span>
-        <h2>Scalable Backend Services</h2>
+        <span class="mono-meta">02 / SERVER &amp; DATA</span>
+        <h2>Scalable APIs &amp; Data Layers</h2>
         <p>
-          Typed endpoints, auth flows, and concurrent microservices using FastAPI, Go, Node.js, and Express.
+          Typed services, caching, and schemas with FastAPI, Go, Node.js, Express, PostgreSQL, MongoDB, and Redis.
         </p>
       </div>
     </section>
@@ -273,7 +290,7 @@
             <span>Next.js</span>
             <span>React</span>
             <span>Go</span>
-            <span>CSS</span>
+            <span>PostgreSQL</span>
           </div>
           <button type="button" class="card-action" data-project="saas">
             View Details &rarr;
@@ -353,6 +370,7 @@
           <div class="tag-row">
             <span>FastAPI</span>
             <span>Go</span>
+            <span>Redis</span>
           </div>
           <button type="button" class="card-action" data-project="gateway">
             View Details &rarr;
@@ -398,7 +416,7 @@
             <span>React</span>
             <span>Node.js</span>
             <span>Express</span>
-            <span>HTML &amp; CSS</span>
+            <span>MongoDB</span>
           </div>
           <button type="button" class="card-action" data-project="portal">
             View Details &rarr;
@@ -414,14 +432,15 @@
           <span class="mono-meta accent-text">TECH STACK</span>
           <h2 class="section-title">Tools &amp; Technologies</h2>
           <p class="section-sub">
-            Filter by frontend or backend to explore my core stack.
+            Filter by frontend, backend, or databases to explore my core stack.
           </p>
         </div>
 
         <div class="filter-pills" role="group" aria-label="Filter skills">
-          <button type="button" class="skill-filter is-active" data-skill-group="all">All (10)</button>
+          <button type="button" class="skill-filter is-active" data-skill-group="all">All (13)</button>
           <button type="button" class="skill-filter" data-skill-group="frontend">Frontend</button>
           <button type="button" class="skill-filter" data-skill-group="backend">Backend</button>
+          <button type="button" class="skill-filter" data-skill-group="data">Databases</button>
         </div>
       </div>
 
@@ -534,6 +553,39 @@
           </div>
           <h3>Go</h3>
           <p>Fast compiled HTTP servers, concurrent workers, and low-latency backend tooling.</p>
+        </div>
+
+        <div class="bento-card skill-tile spotlight" data-group="data">
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-postgresql"/></svg>
+            </span>
+            <span class="mono-meta">SQL DATABASE</span>
+          </div>
+          <h3>PostgreSQL</h3>
+          <p>Relational SQL schemas, indexed queries, migrations, and ACID-safe data integrity.</p>
+        </div>
+
+        <div class="bento-card skill-tile spotlight" data-group="data">
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-mongodb"/></svg>
+            </span>
+            <span class="mono-meta">NOSQL / DOCUMENT</span>
+          </div>
+          <h3>MongoDB</h3>
+          <p>Flexible document models, aggregation pipelines, and fast schema iteration.</p>
+        </div>
+
+        <div class="bento-card skill-tile spotlight" data-group="data">
+          <div class="skill-tile-head">
+            <span class="skill-icon-box" aria-hidden="true">
+              <svg class="tech-icon"><use href="#icon-redis"/></svg>
+            </span>
+            <span class="mono-meta">CACHE / STORE</span>
+          </div>
+          <h3>Redis</h3>
+          <p>In-memory caching, session storage, rate limiting, and pub/sub queues.</p>
         </div>
       </div>
     </section>
